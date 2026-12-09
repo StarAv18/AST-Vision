@@ -4,13 +4,14 @@
 | --- | --- |
 | Public website | [ast-vision.vercel.app](https://ast-vision.vercel.app) |
 | API health | [ast-vision-api.onrender.com/health](https://ast-vision-api.onrender.com/health) |
-| Released application source | [bd4ff5a36a35a4bd016606a6d81c48cf97b340b0](https://github.com/StarAv18/AST-Vision/tree/bd4ff5a36a35a4bd016606a6d81c48cf97b340b0) |
-| Render deployment | dep-dcceqns9v7es73cj3v9g |
-| Render live | 9 December 2026, 11:26:49 IST |
+| Released frontend source | [bd4ff5a36a35a4bd016606a6d81c48cf97b340b0](https://github.com/StarAv18/AST-Vision/tree/bd4ff5a36a35a4bd016606a6d81c48cf97b340b0) |
+| Released API source | [022da9703da2a665bc5b8f3bbd5a112381f8b6c5](https://github.com/StarAv18/AST-Vision/tree/022da9703da2a665bc5b8f3bbd5a112381f8b6c5) |
+| Render deployment | dep-dcceuk5bedkc73dveuag |
+| Render live | 9 December 2026, 11:34:41 IST |
 | Vercel deployment | dpl_M2VeGXPVXE5zPpmZ5g8KyBofeJas |
 | Vercel production ready | 9 December 2026, 11:27:11 IST |
 
-The service is on Render's free plan in Singapore. It uses the repository-root Docker context and backend/Dockerfile. Vercel's production build uses Node 24, npm ci, npm run build and dist. The frontend uses the canonical website URL above and the API allows that exact origin. The public routes were checked over HTTPS without an account. All four browser flows passed with the production URL. The release backend returned its full Git SHA from /health. See the [CI run](https://github.com/StarAv18/AST-Vision/actions/runs/48239429372) and [live browser transcript](../reports/evidence/playwright-public.txt).
+The service is on Render's free plan in Singapore. It uses the repository-root Docker context and backend/Dockerfile. Vercel's production build uses Node 24, npm ci, npm run build and dist. The frontend uses the canonical website URL above and the API allows that exact origin. The public routes were checked over HTTPS without an account. All four browser flows passed with the production URL. The release backend returned its full Git SHA from /health. See the [CI run](https://github.com/StarAv18/AST-Vision/actions/runs/48240685765) and [live browser transcript](../reports/evidence/playwright-public.txt).
 
 The Render connector's initial creation tool did not configure an HTTP health path. The live service uses platform TCP health checks and the functional /health endpoint was independently probed over HTTPS. The committed Blueprint includes /health for new Blueprint-managed setups. The public Git URL integration did not trigger on pushes during this release, so the tested deploy was triggered explicitly after the release commit reached GitHub.
 
@@ -39,7 +40,7 @@ docker run --rm -p 8009:10000 ast-vision-api
 curl -fsS http://127.0.0.1:8009/health
 ```
 
-A managed development environment can require its existing CA bundle to be mounted for the pip install build step. The hosted Render build used the committed Dockerfile and normal provider trust.
+A managed development environment can require its existing CA bundle to be mounted for the pip install build step. The hosted Render build used the committed Dockerfile and normal provider trust. After correcting ownership on a restrictive checkout, the adjusted local image built successfully. The executor ran out of Docker storage while creating a fresh local container. The corrected image ran successfully on Render and was verified through HTTPS and GitHub Actions.
 
 ## Release again
 
