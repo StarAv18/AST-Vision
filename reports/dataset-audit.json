@@ -1,0 +1,102 @@
+{
+  "assets": [
+    {
+      "asset_id": "amber-grid",
+      "plate_id": "astimp-604",
+      "size": [
+        1387,
+        1440
+      ],
+      "format": "JPEG",
+      "sha256": "0d26fa6f41fc5ec971aba812ca48f89ef7b4771bf426d70e19d8cb71a8e0c83b",
+      "exif_bytes": 0,
+      "bytes": 409097,
+      "license": "Apache-2.0",
+      "split": "development"
+    },
+    {
+      "asset_id": "red-grid",
+      "plate_id": "astimp-596",
+      "size": [
+        1387,
+        1440
+      ],
+      "format": "JPEG",
+      "sha256": "e75bae688271d47bcc0762746fd98653f5ed49d8d1d1768501fd6b3779133718",
+      "exif_bytes": 0,
+      "bytes": 330036,
+      "license": "Apache-2.0",
+      "split": "development"
+    },
+    {
+      "asset_id": "round-plate",
+      "plate_id": "astimp-738",
+      "size": [
+        1440,
+        1345
+      ],
+      "format": "JPEG",
+      "sha256": "a37914ac2004166d798831b9963538e9b12265540f0ca8adab0561d2693f0d32",
+      "exif_bytes": 0,
+      "bytes": 310866,
+      "license": "Apache-2.0",
+      "split": "development"
+    },
+    {
+      "asset_id": "reflective-plate",
+      "plate_id": "commons-185567538",
+      "size": [
+        960,
+        720
+      ],
+      "format": "JPEG",
+      "sha256": "3712b41e76d3d594049a7fa6ca9c3782e7ded87c02b2f4fe5308ca62c7a45ba0",
+      "exif_bytes": 0,
+      "bytes": 159976,
+      "license": "CC0-1.0",
+      "split": "development"
+    }
+  ],
+  "asset_count": 4,
+  "unique_plate_ids": 4,
+  "duplicate_files": 0,
+  "missing_isolate_ids": 4,
+  "verified_calibration_count": 0,
+  "reference_count": 0,
+  "dryad": {
+    "identifier": "doi:10.5061/dryad.5dv41nsfj",
+    "title": "Image dataset of disk diffusion assay scanned with the SIRscan system",
+    "license": "https://spdx.org/licenses/CC0-1.0.html",
+    "version": 4,
+    "publication_date": "2024-10-13",
+    "related_works": [
+      {
+        "relationship": "primary_article",
+        "identifierType": "DOI",
+        "identifier": "https://doi.org/10.1128/jcm.00689-24"
+      }
+    ],
+    "file_manifest": [
+      {
+        "name": "images_measured.zip",
+        "bytes": 317590738,
+        "public_metadata": "https://datadryad.org/api/v2/files/3524867"
+      },
+      {
+        "name": "images_original.zip",
+        "bytes": 36701203,
+        "public_metadata": "https://datadryad.org/api/v2/files/3524866"
+      },
+      {
+        "name": "README.md",
+        "bytes": 9373,
+        "public_metadata": "https://datadryad.org/api/v2/files/3524872"
+      },
+      {
+        "name": "Tables.zip",
+        "bytes": 2967806,
+        "public_metadata": "https://datadryad.org/api/v2/files/3524868"
+      }
+    ]
+  }
+}

@@ -84,7 +84,7 @@ async def run_work(request, operation):
     future = None
     try:
         form = await asyncio.wait_for(bounded_form(request), timeout=25)
-        async with form:
+        try:
             image = form.get("image")
             if not isinstance(image, UploadFile):
                 return error(400, "missing_image", "Include an image file.")
@@ -92,6 +92,8 @@ async def run_work(request, operation):
             if len(data) > MAX_UPLOAD:
                 return error(413, "upload_limit", "The image exceeds 10 MB.")
             parameters = operation[0](form)
+        finally:
+            await form.close()
         future = workers.submit(operation[1], data, parameters)
         future.add_done_callback(lambda _: slots.release())
         return await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), timeout=ANALYSIS_TIMEOUT)
@@ -121,11 +123,11 @@ def health():
 
 
 @app.get("/api/v1/samples")
-def samples(request: Request):
+def samples():
     with (ROOT / "data" / "manifest.csv").open(encoding="utf-8", newline="") as stream:
         items = [
             {**{key: row[key] for key in ("asset_id", "title", "source_url", "license", "attribution")},
-             "image_url": str(request.url_for("sample-files", path=row["filename"])),
+             "image_url": f"/samples/{row['filename']}",
              "has_calibration": bool(row["calibration_source"])}
             for row in csv.DictReader(stream) if row["eligibility"] == "gallery"
         ]

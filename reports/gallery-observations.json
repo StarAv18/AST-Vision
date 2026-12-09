@@ -1,0 +1,61 @@
+{
+  "purpose": "Qualitative development-gallery runs",
+  "images": [
+    {
+      "asset_id": "amber-grid",
+      "disk_candidates": 20,
+      "accepted": 5,
+      "review_required": 11,
+      "abstained": 4,
+      "image_flags": [
+        "missing_scale"
+      ],
+      "width": 1387,
+      "height": 1440,
+      "calibration": "pixel_only",
+      "duration_ms": 610.3
+    },
+    {
+      "asset_id": "red-grid",
+      "disk_candidates": 16,
+      "accepted": 0,
+      "review_required": 6,
+      "abstained": 10,
+      "image_flags": [
+        "missing_scale"
+      ],
+      "width": 1387,
+      "height": 1440,
+      "calibration": "pixel_only",
+      "duration_ms": 402.5
+    },
+    {
+      "asset_id": "round-plate",
+      "disk_candidates": 5,
+      "accepted": 0,
+      "review_required": 2,
+      "abstained": 3,
+      "image_flags": [
+        "missing_scale"
+      ],
+      "width": 1440,
+      "height": 1345,
+      "calibration": "pixel_only",
+      "duration_ms": 274.3
+    },
+    {
+      "asset_id": "reflective-plate",
+      "disk_candidates": 16,
+      "accepted": 0,
+      "review_required": 8,
+      "abstained": 8,
+      "image_flags": [
+        "missing_scale"
+      ],
+      "width": 960,
+      "height": 720,
+      "calibration": "pixel_only",
+      "duration_ms": 1566.9
+    }
+  ]
+}

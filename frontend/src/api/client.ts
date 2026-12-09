@@ -11,7 +11,7 @@ async function checked(response: Response): Promise<Response> {
 export async function sampleList(signal: AbortSignal): Promise<Sample[]> {
   const res = await checked(await fetch(`${base}/api/v1/samples`, { signal }))
   const data: { samples: Sample[] } = await res.json()
-  return data.samples
+  return data.samples.map(sample => ({ ...sample, image_url: new URL(sample.image_url, base || location.origin).href }))
 }
 
 export async function sampleImage(sample: Sample, signal: AbortSignal): Promise<File> {

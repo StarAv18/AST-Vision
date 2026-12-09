@@ -1,1 +1,7 @@
-{"status":"unavailable","run_id":null,"reference_plate_count":0,"reference_measurement_count":0,"reason":"No independently validated, matched zone diameters or verified scales are available for the bundled images."}
+{
+  "status": "unavailable",
+  "run_id": null,
+  "reference_plate_count": 0,
+  "reference_measurement_count": 0,
+  "reason": "No independently validated, matched zone diameters or verified scales are available for the bundled images."
+}
