@@ -1,0 +1,14 @@
+
+> ast-vision@1.0.0 test:e2e
+> playwright test
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/workspace.spec.ts:19:1 › live sample, coordinate alignment, review, rejection and three exports (15.5s)
+  ✓  2 tests/workspace.spec.ts:77:1 › invalid upload, API error, retry, uploaded photograph and verified scale (6.1s)
+  ✓  3 tests/workspace.spec.ts:104:1 › mobile layout, direct routes and benchmark availability (9.5s)
+  ✓  4 tests/workspace.spec.ts:123:1 › loading disables duplicate requests and a blank upload produces no disks (1.6s)
+  ✓  5 tests/workspace.spec.ts:142:1 › dummy images distinguish a true edge from a thin reflection (1.9s)
+
+  5 passed (36.5s)

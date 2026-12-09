@@ -1,5 +1,18 @@
 # Deployment record
 
+## Current reliability release
+
+Both production targets use application commit [997fe0c](https://github.com/StarAv18/AST-Vision/tree/997fe0c29c4fcd1e2082139b8138491535d10d77). [GitHub Actions](https://github.com/StarAv18/AST-Vision/actions/runs/48245238066) passed.
+
+| Target | Deployment | Ready |
+| --- | --- | --- |
+| [Vercel frontend](https://ast-vision.vercel.app) | `dpl_67dre9zMYuR8L2bygcMiKTM9uJFr` | 9 December 2026, 12:08:49 IST |
+| [Render API health](https://ast-vision-api.onrender.com/health) | `dep-dccfem5bedkc73e1a9k0` | 9 December 2026, 12:08:53 IST |
+
+The frontend uses the existing direct Vercel release workflow. The public API reports the commit above and engine `classical-1.1.0`. See the [dummy-data results and release checks](../reports/RELIABILITY_UPDATE.md).
+
+## Original release
+
 | Target | Verified value |
 | --- | --- |
 | Public website | [ast-vision.vercel.app](https://ast-vision.vercel.app) |

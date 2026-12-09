@@ -26,3 +26,9 @@ npm --prefix frontend run build
 npm --prefix frontend run test:e2e
 AST_E2E_URL=https://ast-vision.vercel.app npm --prefix frontend run test:e2e
 ```
+
+## Verification and release
+
+- 27 pytest tests and five Vitest tests passed. The Vite production build completed.
+- Five Playwright flows passed locally and again on the public Vercel site against Render. The public run included the developer credit, both dummy reflection uploads, the blank upload, the gallery workflow, verified scale, invalid-file recovery, and CSV, JSON and PDF downloads. [Public browser transcript](evidence/reliability-playwright-production.txt)
+- The deployed application commit is `997fe0c29c4fcd1e2082139b8138491535d10d77`. [API health response](evidence/reliability-production-health.json) and [GitHub Actions run](https://github.com/StarAv18/AST-Vision/actions/runs/48245238066).
