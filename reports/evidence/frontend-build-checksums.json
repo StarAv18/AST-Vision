@@ -1,0 +1,49 @@
+{
+  "public_index_assets": [
+    "assets/index-Du_n6r_T.js",
+    "assets/index-DhyyBBIE.css"
+  ],
+  "local_build_scope": "Same frontend subset as directly deployed from bd4ff5a",
+  "files": [
+    {
+      "file": "index.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "local_sha256": "e1791cc8f61445ae92fcf3369076fc7278c01ef7e961e195b9863edd29444af1",
+      "deployed_sha256": "e1791cc8f61445ae92fcf3369076fc7278c01ef7e961e195b9863edd29444af1",
+      "matches": true
+    },
+    {
+      "file": "workspace-preview.webp",
+      "http_status": 200,
+      "content_type": "image/webp",
+      "local_sha256": "c77146cdc1865de5d9e1a6d29547d842d5cac3e20ba871b8e90d83b7fab78576",
+      "deployed_sha256": "c77146cdc1865de5d9e1a6d29547d842d5cac3e20ba871b8e90d83b7fab78576",
+      "matches": true
+    },
+    {
+      "file": "assets/Quantitative-C3I5IEfj.js",
+      "http_status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "local_sha256": "4651e169af7156713db25c77263055ceb2fd513ae1d30b5ce8c1c2177f6e1cfa",
+      "deployed_sha256": "4651e169af7156713db25c77263055ceb2fd513ae1d30b5ce8c1c2177f6e1cfa",
+      "matches": true
+    },
+    {
+      "file": "assets/index-DhyyBBIE.css",
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "local_sha256": "ca1f719dc0a11a0ba565744808e7f4fcc992fb58fc73b73e470ed9b249cece49",
+      "deployed_sha256": "ca1f719dc0a11a0ba565744808e7f4fcc992fb58fc73b73e470ed9b249cece49",
+      "matches": true
+    },
+    {
+      "file": "assets/index-Du_n6r_T.js",
+      "http_status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "local_sha256": "2f2cdeb019ea2c4f34630e1f954971a190bc1f11846f6bb7bca4023f97629bf7",
+      "deployed_sha256": "2f2cdeb019ea2c4f34630e1f954971a190bc1f11846f6bb7bca4023f97629bf7",
+      "matches": true
+    }
+  ]
+}

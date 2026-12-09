@@ -27,3 +27,11 @@
 ## Archive and host integration blockers
 
 Dryad metadata and its inline README were accessible. The archive download returned 403 on the public route and 401 through the unauthenticated file API. The bundled, licensed alternative preserves the real-image workflow. Vercel's Git import returned HTTP 400 with “You need to add a Login Connection to your GitHub account first.” The production release uses explicitly uploaded, versioned frontend source files in the same Vercel project.
+
+## Development container could not initially verify PyPI TLS
+
+The executor's trusted session CA was available on the shell and absent from the base image during the first local Docker build. Pip reported CERTIFICATE_VERIFY_FAILED. A temporary copy of the Dockerfile installs with that existing bundle mounted as a BuildKit secret. Certificate verification stays enabled and the mounted bundle is separate from the original repository and image layers. The hosted Render build used its normal trust environment.
+
+## Full workspace and upload-input builds had different asset names
+
+The first byte comparison built from the full local frontend directory, while the Vercel source deployment only included its build inputs. Tailwind's scanned source scope can change generated CSS, which also changes emitted asset names. Rebuilding with the exact uploaded source subset and production API configuration produced byte-identical HTML, CSS, both JavaScript chunks and the preview image. The evidence contains the checked digests.

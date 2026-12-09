@@ -2,6 +2,8 @@
 
 AST Vision is a research workspace that measures geometry in disk-diffusion photographs. It uses a CPU computer vision pipeline, a reviewable overlay and explicit abstention. The workflow is image selection → analysis → visual review → export. It provides no clinical classifications.
 
+[Open AST Vision](https://ast-vision.vercel.app) · [Public API health](https://ast-vision-api.onrender.com/health)
+
 ## Run locally
 
 Python 3.12 and Node 24 were used for the release. Node 22.12 or later in the 22 series also meets the package requirements.

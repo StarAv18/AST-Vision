@@ -47,6 +47,8 @@ def evaluate(path, image_root, tolerance):
     grouped = defaultdict(list)
     digest = hashlib.sha256(path.read_bytes())
     upstream_groups = set()
+    plate_groups = {}
+    seen_centers = set()
     with (ROOT / "data/manifest.csv").open(newline="", encoding="utf-8") as stream:
         gallery = list(csv.DictReader(stream))
     development_groups = {row[key] for row in gallery for key in ("plate_id", "isolate_id") if row[key]}
@@ -61,7 +63,15 @@ def evaluate(path, image_root, tolerance):
             numbers = [float(row[key]) for key in ("center_x_px", "center_y_px", "diameter_px")]
             if not np.all(np.isfinite(numbers)) or min(numbers[:2]) < 0 or numbers[2] <= 0:
                 raise ValueError("Reference geometry is invalid.")
-            grouped[(group, row["plate_id"], row["filename"])].append(row)
+            plate = row["plate_id"]
+            identity = (group, row["filename"], row["image_sha256"])
+            if not plate or plate_groups.setdefault(plate, identity) != identity:
+                raise ValueError("A plate must have one group and one versioned image.")
+            center_key = (plate, *numbers[:2])
+            if center_key in seen_centers:
+                raise ValueError("A plate cannot repeat a reference disk center.")
+            seen_centers.add(center_key)
+            grouped[(group, plate, row["filename"])].append(row)
             upstream_groups.add(group)
     if not grouped:
         raise ValueError("The supplied reference CSV has no eligible rows.")
