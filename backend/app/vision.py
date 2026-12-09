@@ -70,6 +70,8 @@ def disk_candidates(gray: np.ndarray, mask: np.ndarray) -> list[Candidate]:
         if not (0 <= iy < mask.shape[0] and 0 <= ix < mask.shape[1] and mask[iy, ix]):
             continue
         inner, near, far = np.array([0.64, 0.86, 1.19], dtype=np.float32) * r
+        if np.mean(polar(mask, x, y, np.array([far], dtype=np.float32)) > 220) < 0.94:
+            continue
         samples = polar(smooth, x, y, np.array([inner, near, far], dtype=np.float32)).astype(np.float32)
         difference = (samples[:, 0] + samples[:, 1]) / 2 - samples[:, 2]
         edge = float(np.median(difference))

@@ -52,7 +52,7 @@ def preprocess(rgb: Image.Image) -> tuple[np.ndarray, np.ndarray, float]:
 
 
 def plate_mask(gray: np.ndarray) -> tuple[np.ndarray, bool]:
-    """Use a large closed ellipsoidal rim only when contour evidence supports it."""
+    """Use a large, closed elliptical or rounded rectangular rim when supported."""
     smoothed = cv2.GaussianBlur(gray, (7, 7), 1.6)
     h, w = gray.shape
     mask = np.full(gray.shape, 255, dtype=np.uint8)
@@ -66,6 +66,16 @@ def plate_mask(gray: np.ndarray) -> tuple[np.ndarray, bool]:
             x, y, cw, ch = cv2.boundingRect(contour)
             if min(x, y, w - x - cw, h - y - ch) <= 1:
                 continue
+            (_, _), (rect_width, rect_height), _ = cv2.minAreaRect(contour)
+            hull = cv2.contourArea(cv2.convexHull(contour))
+            rectangle_area = rect_width * rect_height
+            if rectangle_area > 0 and hull > 0 and area / rectangle_area > 0.88 and area / hull > 0.93:
+                rim = np.zeros_like(mask)
+                cv2.drawContours(rim, [contour], -1, 255, -1)
+                # Inset the measurement region to avoid bright rectangular edge reflections.
+                margin = max(3, round(min(rect_width, rect_height) * 0.019))
+                kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * margin + 1, 2 * margin + 1))
+                return cv2.erode(rim, kernel), False
             center, axes, angle = cv2.fitEllipse(contour)
             ellipse_area = np.pi * axes[0] * axes[1] / 4
             if ellipse_area <= 0 or not 0.87 < area / ellipse_area < 1.1:

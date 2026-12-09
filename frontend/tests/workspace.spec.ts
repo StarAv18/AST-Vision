@@ -119,3 +119,22 @@ test('mobile layout, direct routes and benchmark availability', async ({ page })
   await page.goto('/methodology')
   await expect(page.getByRole('heading', { name: 'Methodology', exact: true })).toBeVisible()
 })
+
+test('loading disables duplicate requests and a blank upload produces no disks', async ({ page }) => {
+  await page.goto('/workspace?upload=1')
+  await page.getByLabel('Upload plate image', { exact: true }).setInputFiles(resolve('../tests/fixtures/blank.png'))
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/analyze', async route => {
+    await gate
+    await route.continue()
+  }, { times: 1 })
+  await page.getByRole('button', { name: 'Run analysis' }).click()
+  try {
+    await expect(page.getByRole('button', { name: 'Analyzing image…' })).toBeDisabled()
+  } finally {
+    release()
+  }
+  await expect(page.getByText('No disks detected in this image.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'JSON', exact: true })).toBeEnabled()
+})

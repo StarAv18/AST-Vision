@@ -47,6 +47,21 @@ export function Viewer({ url, name, dimensions, analysis, revisions, selected, s
       </div>
     </header>
     <div className={`viewer-stage ${zoom > 1 ? 'pannable' : ''}`}
+      tabIndex={zoom > 1 ? 0 : undefined}
+      role="group"
+      aria-label={zoom > 1 ? 'Zoomed view. Use arrow keys to pan.' : 'Plate image'}
+      onKeyDown={event => {
+        if (zoom <= 1 || event.target !== event.currentTarget) return
+        const delta = { ArrowUp: [0, 24], ArrowDown: [0, -24], ArrowLeft: [24, 0], ArrowRight: [-24, 0] }[event.key]
+        if (!delta) return
+        event.preventDefault()
+        const limitX = event.currentTarget.clientWidth * (zoom - 1) * 0.55
+        const limitY = event.currentTarget.clientHeight * (zoom - 1) * 0.55
+        setPan(previous => ({
+          x: Math.max(-limitX, Math.min(limitX, previous.x + delta[0])),
+          y: Math.max(-limitY, Math.min(limitY, previous.y + delta[1])),
+        }))
+      }}
       onPointerDown={event => {
         if (zoom <= 1 || (event.target as Element).closest('[role="button"]')) return
         pointer.current = { x: event.clientX, y: event.clientY, id: event.pointerId }

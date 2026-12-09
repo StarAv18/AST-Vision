@@ -3,17 +3,17 @@
   "images": [
     {
       "asset_id": "amber-grid",
-      "disk_candidates": 20,
+      "disk_candidates": 16,
       "accepted": 5,
-      "review_required": 11,
-      "abstained": 4,
+      "review_required": 1,
+      "abstained": 10,
       "image_flags": [
         "missing_scale"
       ],
       "width": 1387,
       "height": 1440,
       "calibration": "pixel_only",
-      "duration_ms": 610.3
+      "duration_ms": 492.0
     },
     {
       "asset_id": "red-grid",
@@ -27,7 +27,7 @@
       "width": 1387,
       "height": 1440,
       "calibration": "pixel_only",
-      "duration_ms": 402.5
+      "duration_ms": 400.9
     },
     {
       "asset_id": "round-plate",
@@ -41,7 +41,7 @@
       "width": 1440,
       "height": 1345,
       "calibration": "pixel_only",
-      "duration_ms": 274.3
+      "duration_ms": 204.7
     },
     {
       "asset_id": "reflective-plate",
@@ -55,7 +55,7 @@
       "width": 960,
       "height": 720,
       "calibration": "pixel_only",
-      "duration_ms": 1566.9
+      "duration_ms": 1048.4
     }
   ]
 }
