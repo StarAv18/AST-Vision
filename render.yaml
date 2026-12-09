@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ast-vision-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: AST_ALLOWED_ORIGINS
+        sync: false

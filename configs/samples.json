@@ -1,0 +1,60 @@
+[
+  {
+    "asset_id": "amber-grid",
+    "source_url": "https://github.com/mpascucci/AST-image-processing/blob/54111e874237f0c146760d514eea96131177878a/tests/images/test0.jpg",
+    "download_url": "https://raw.githubusercontent.com/mpascucci/AST-image-processing/54111e874237f0c146760d514eea96131177878a/tests/images/test0.jpg",
+    "license": "Apache-2.0",
+    "attribution": "AST Image Processing contributors",
+    "title": "Amber grid",
+    "plate_id": "astimp-604",
+    "crop_box": [
+      0,
+      350,
+      2976,
+      3440
+    ],
+    "upstream_sha256": "993ab218ce912c16f7ba2b617600b44e1f0f97d063861eecfc30338e09862a5d"
+  },
+  {
+    "asset_id": "red-grid",
+    "source_url": "https://github.com/mpascucci/AST-image-processing/blob/54111e874237f0c146760d514eea96131177878a/tests/images/test_blood_agar_0.jpg",
+    "download_url": "https://raw.githubusercontent.com/mpascucci/AST-image-processing/54111e874237f0c146760d514eea96131177878a/tests/images/test_blood_agar_0.jpg",
+    "license": "Apache-2.0",
+    "attribution": "AST Image Processing contributors",
+    "title": "Red grid",
+    "plate_id": "astimp-596",
+    "crop_box": [
+      0,
+      350,
+      2976,
+      3440
+    ],
+    "upstream_sha256": "2b0e128e4b9832d266a547dfe8e70b9ab7f91733c44e0415508a2d1985f35dc4"
+  },
+  {
+    "asset_id": "round-plate",
+    "source_url": "https://github.com/mpascucci/AST-image-processing/blob/54111e874237f0c146760d514eea96131177878a/tests/images/test_blood_agar_1.jpg",
+    "download_url": "https://raw.githubusercontent.com/mpascucci/AST-image-processing/54111e874237f0c146760d514eea96131177878a/tests/images/test_blood_agar_1.jpg",
+    "license": "Apache-2.0",
+    "attribution": "AST Image Processing contributors",
+    "title": "Round plate",
+    "plate_id": "astimp-738",
+    "crop_box": [
+      0,
+      650,
+      2976,
+      3430
+    ],
+    "upstream_sha256": "bbc1dde255346e38c3dbdbcd39874b2f73d9e344e76e156d3107e335392423ef"
+  },
+  {
+    "asset_id": "reflective-plate",
+    "title": "Reflective plate",
+    "license": "CC0-1.0",
+    "attribution": "Ajay Kumar Chaurasiya",
+    "plate_id": "commons-185567538",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lactococcus_garvieae_antibiogram_pattern_on_blood_agar.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Lactococcus_garvieae_antibiogram_pattern_on_blood_agar.jpg/960px-Lactococcus_garvieae_antibiogram_pattern_on_blood_agar.jpg",
+    "upstream_sha256": "527a215b0c9cc5fb790b7817e4fba8d2a907858f3ecfd1fb8f5d69b38e4c2d94"
+  }
+]
