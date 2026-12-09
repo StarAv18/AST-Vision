@@ -35,3 +35,7 @@ The executor's trusted session CA was available on the shell and absent from the
 ## Full workspace and upload-input builds had different asset names
 
 The first byte comparison built from the full local frontend directory, while the Vercel source deployment only included its build inputs. Tailwind's scanned source scope can change generated CSS, which also changes emitted asset names. Rebuilding with the exact uploaded source subset and production API configuration produced byte-identical HTML, CSS, both JavaScript chunks and the preview image. The evidence contains the checked digests.
+
+## Non-root container could not read source after a restrictive checkout
+
+A local image built successfully after the CA fix, but its server exited with PermissionError on /service/backend/app/__init__.py. The workspace checks out regular files with mode 0600. Docker preserved the permissions on copy while giving files root ownership. The Render checkout allowed reads, which hid the issue in the hosted build. The Dockerfile now explicitly assigns runtime sources, sample assets and metrics to the non-root vision account. The image continues to run without root privileges.
