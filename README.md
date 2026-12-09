@@ -42,6 +42,7 @@ Choose a public gallery photo or upload a still JPEG, PNG or WebP up to 10 MiB a
 
 - [Project milestones](PROJECT_STATE.md)
 - [Verification and acceptance evidence](reports/VERIFICATION.md)
+- [Boundary reliability update and dummy-data results](reports/RELIABILITY_UPDATE.md)
 - [Learning notebook](learning/LEARNING_NOTEBOOK.md)
 - [Code walkthrough](learning/CODE_WALKTHROUGH.md)
 - [Interview preparation](learning/INTERVIEW_PREPARATION.md)

@@ -121,20 +121,30 @@ def estimate_zone(gray: np.ndarray, mask: np.ndarray, disk: Candidate, disks: li
     profile = np.maximum(positive, negative)
     peaks = find_peaks(profile, distance=max(5, round(r * 0.6)), prominence=0.45)[0]
     winners = []
+    # A genuine transition should persist beyond the immediate edge.
+    flank = max(4, min(8, round(r * 0.28)))
     for index in peaks:
-        if index < 3 or index >= len(radii) - 3:
+        if index < flank + 2 or index + flank + 2 >= len(radii):
             continue
         direction = 1 if positive[index] >= negative[index] else -1
         band = slice(index - 2, index + 3)
         rays = np.max(np.where(usable[:, band], direction * slopes[:, band], 0), axis=1)
-        support = float(np.mean(rays >= 2.0))
-        before = np.mean(samples[:, index - 3:index - 1], axis=1)
-        after = np.mean(samples[:, index + 2:index + 4], axis=1)
-        full_step = direction * (after - before)
-        contrast = float(np.mean(np.where(usable[:, index], np.clip(full_step, 0, 40), 0)))
+        inner = slice(index - flank - 2, index - flank + 1)
+        outer = slice(index + flank, index + flank + 3)
+        near_step = direction * (samples[:, index + 2:index + 4].mean(axis=1)
+                                 - samples[:, index - 3:index - 1].mean(axis=1))
+        sustained_step = direction * (samples[:, outer].mean(axis=1) - samples[:, inner].mean(axis=1))
+        supported = ((rays >= 2.0) & usable[:, inner].all(axis=1) & usable[:, outer].all(axis=1)
+                     & (sustained_step >= np.maximum(4.5, 0.45 * near_step)))
+        support = float(supported.mean())
+        contrast = float(np.where(supported, np.minimum(sustained_step, 40), 0).mean())
         coverage = float(np.mean(valid[:, index + 2]))
         if support >= 0.27 and contrast >= 4.5 and profile[index] >= 1.35:
-            winners.append((float(profile[index]) * support, index, support, coverage))
+            # Check all quarter-circle windows, including those that wrap at 360 degrees.
+            quarter = supported.size // 4
+            window = np.concatenate((supported, supported[:quarter - 1]))
+            min_quarter_support = float(np.lib.stride_tricks.sliding_window_view(window, quarter).mean(axis=1).min())
+            winners.append((float(profile[index]) * support, index, support, coverage, min_quarter_support))
     winners.sort(reverse=True)
     stride = max(1, len(radii) // 120)
     index = winners[0][1] if winners else int(np.argmax(profile))
@@ -146,12 +156,13 @@ def estimate_zone(gray: np.ndarray, mask: np.ndarray, disk: Candidate, disks: li
     )
     if not winners:
         return None, ["uncertain_boundary"], evidence
-    score, index, support, coverage = winners[0]
+    score, index, support, coverage, min_quarter_support = winners[0]
     radius = float(radii[index])
     flags = []
     if coverage < 0.94 or frame_distance <= radius + 2:
         return None, ["edge_clipped", "uncertain_boundary"], evidence
-    if support < 0.65 or (len(winners) > 1 and winners[1][0] >= 0.73 * score):
+    competing_edge = len(winners) > 1 and winners[1][0] >= 0.73 * score
+    if support < 0.65 or min_quarter_support < 0.30 or competing_edge:
         flags.append("uncertain_boundary")
     if any(other != disk and hypot(other.x - x, other.y - y) < radius + other.radius
            for other in disks):
@@ -184,7 +195,7 @@ def analyze(data: bytes, reference: CalibrationInput | None = None) -> Analysis:
         disks.append(Disk(
             id=f"D{index:02}", center=center, disk_radius_px=round(candidate.radius / factor, 3),
             status=status, zone_geometry=zone, diameter_px=diameter, diameter_mm=to_mm(diameter, calibration),
-            quality_flags=local_flags, method="contour/Hough + radial edge", evidence=evidence,
+            quality_flags=local_flags, method="contour/Hough + sustained radial edge", evidence=evidence,
         ))
     for i, first in enumerate(disks):
         for second in disks[i + 1:]:

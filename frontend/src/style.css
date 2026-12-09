@@ -142,7 +142,8 @@ input[type=checkbox] { accent-color: var(--accent); margin-top: 3px; }
 .evidence p { margin-top: 6px; }
 .evidence svg { width: min(100%, 330px); height: auto; }
 .site-footer { margin-top: auto; color: var(--muted); border-top: 1px solid var(--line); padding-block: 17px; font-size: 12px; }
-.site-footer .shell { display: flex; justify-content: space-between; gap: 10px; }
+.site-footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
+.developer-credit { color: var(--ink); font-weight: 600; }
 .site-footer a:hover { text-decoration: underline; }
 .home { padding-top: clamp(32px, 6vw, 86px); padding-bottom: 55px; }
 .home-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 5vw, 68px); }

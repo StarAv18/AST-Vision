@@ -106,3 +106,41 @@ def test_real_amber_geometry_smoke():
     assert 125 <= disk.center.y <= 365
     assert 10 <= disk.disk_radius_px <= 42
     assert any(disk.diameter_px for disk in result.disks)
+
+
+@pytest.mark.parametrize(
+    ("fixture", "expected_diameter"),
+    [("synthetic-edge-with-reflection.png", 152), ("synthetic-reflection-only.png", None)],
+)
+def test_narrow_reflection_is_not_a_sustained_boundary(fixture, expected_diameter):
+    result = analyze((ROOT / "tests/fixtures" / fixture).read_bytes())
+    assert len(result.disks) == 1
+    disk = result.disks[0]
+    if expected_diameter is None:
+        assert disk.status == "abstained"
+        assert disk.zone_geometry is None
+    else:
+        assert disk.diameter_px == pytest.approx(expected_diameter, abs=4)
+
+
+@pytest.mark.parametrize("gap_angle", [None, 0, 23, 173])
+def test_boundary_support_must_extend_around_the_disk(gap_angle):
+    y, x = np.indices((420, 420), dtype=float)
+    distance = np.hypot(x - 208, y - 210)
+    inside = distance < 62
+    if gap_angle is not None:
+        angles = np.degrees(np.arctan2(y - 210, x - 208))
+        relative = (angles - gap_angle + 180) % 360 - 180
+        inside &= np.abs(relative) > 45
+    gray = np.full(distance.shape, 148, dtype=np.uint8)
+    gray[inside] = 96
+    gray[distance < 14] = 241
+    data = BytesIO()
+    Image.fromarray(gray).save(data, "PNG")
+
+    result = analyze(data.getvalue())
+    assert len(result.disks) == 1
+    disk = result.disks[0]
+    assert disk.diameter_px == pytest.approx(124, abs=4)
+    assert disk.evidence.angular_support > 0.65
+    assert ("uncertain_boundary" in disk.quality_flags) == (gap_angle is not None)

@@ -20,5 +20,6 @@ createRoot(document.getElementById('root')!).render(<>
   </div></header>
   {content}
   <footer className="site-footer"><div className="shell"><span>AST Vision · Research use only</span>
+    <span className="developer-credit">Developed by Aman kumar IITD</span>
     <a href="https://github.com/StarAv18/AST-Vision">Source and documentation ↗</a></div></footer>
 </>)

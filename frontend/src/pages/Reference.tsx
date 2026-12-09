@@ -44,7 +44,7 @@ export function Methodology() {
         <div className="card-body prose"><p>Bright closed contours and Hough circle votes propose small circles. The engine compares brightness inside and just outside each candidate and removes candidates that duplicate a stronger neighbor.</p>
           <div className="formula">Circularity = 4π × area / perimeter²</div></div></section>
       <section className="card"><header className="card-heading"><h2>3. Estimate the zone boundary</h2></header>
-        <div className="card-body prose"><p>Polar sampling measures intensity along 96 rays. The engine tests for a coherent radial change and masks neighboring disks. Clipped candidates and weak evidence can produce abstentions. Overlap or competing peaks can require review.</p>
+        <div className="card-body prose"><p>Polar sampling measures intensity along 96 rays. The engine checks that an intensity change persists beyond the edge and masks neighboring disks. Clipped candidates and weak evidence can produce abstentions. Missing arcs, overlap or competing peaks can require review.</p>
           <div className="formula">Diameter (px) = 2 × radius (px)</div></div></section>
       <section className="card"><header className="card-heading"><h2>4. Calibrate, review, export</h2></header>
         <div className="card-body prose"><p>A verified physical reference in the same plane can supply a scale. Without one, the workspace reports pixels. If a fitted plate outline indicates tilt, the engine withholds millimetres.</p>

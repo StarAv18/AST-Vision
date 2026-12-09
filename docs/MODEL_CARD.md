@@ -1,12 +1,12 @@
 # Algorithm card
 
-**Engine** `classical-1.0.0`. Deterministic classical computer vision on CPU. A request ID and elapsed time vary by run. No trained weights or biological labels enter the engine.
+**Engine** `classical-1.1.0`. Deterministic classical computer vision on CPU. A request ID and elapsed time vary by run. No trained weights or biological labels enter the engine.
 
 **Input** still JPEG, PNG or WebP, EXIF-oriented and converted to RGB. The working image's long edge is at most 1,050 pixels. Circles and radii return in the full decoded image's coordinate system. Resampling and integer rounding introduce subpixel working-grid error.
 
 **Output** disk center, disk radius, candidate zone geometry, diameter, heuristic quality flags, angular edge evidence and optional calibrated value. `accepted` means the engine's heuristics found sufficient support. `review_required` means a provisional circle has quality or ambiguity flags. `abstained` means no diameter was supplied. A manual revision is a user observation.
 
-**Mechanisms** bright connected contours and Hough candidates, contrast and angular consistency rejection, nonmaximum suppression, a possible elliptical or rounded rectangular plate region, 96-ray polar sampling, 1-D Gaussian smoothing, signed radial gradients, prominence, occlusion-aware support, clipping and overlap checks.
+**Mechanisms** bright connected contours and Hough candidates, contrast and angular consistency rejection, nonmaximum suppression, a possible elliptical or rounded rectangular plate region, 96-ray polar sampling, 1-D Gaussian smoothing, signed radial gradients, prominence, sustained intensity changes, quarter-circle support, clipping and overlap checks.
 
 **Evidence** the [gallery observations](../reports/gallery-observations.json) and [actual intermediate figures](../reports/figures) cover four development photos. The benchmark has zero eligible reference measurements. Detection recall, precision, IoU, Dice, diameter MAE, RMSE and bias are unavailable.
 
